@@ -949,26 +949,26 @@ const GUIDE=[
  {l:'(c) Number of hearts in 5 cards dealt without replacement',t:'ch',o:BIN,a:1,sol:`<b>Not binomial:</b> 5 cards is about 10% of 52, and dealing without replacement means the trials aren’t independent — p changes with each card.`},
  {l:'(d) Pet owners among 50 of 2,000 students (60% own a pet)',t:'ch',o:BIN,a:0,sol:`<b>Approximately binomial:</b> n = 50, p = 0.60, and 50 is less than 10% of 2,000, so the trials are approximately independent.`}
 ]},
-{n:17, unit:'Unit 5', title:'Used cars: age and price', fig:'g17Scat', parts:[
+{n:16, unit:'Unit 5', title:'Used cars: age and price', fig:'g17Scat', parts:[
  {l:'(a) Describe the association',t:'write',sol:`There is a <b>strong, negative, linear</b> association between age and price for these 16 cars: older cars tend to have lower prices. One car (3 years old, about $12,000) is an <b>unusual point</b> — its price is much lower than the pattern predicts.`,check:[`Direction (negative), in context`,`Form (linear)`,`Strength (strong)`,`Identified the unusual car at 3 years, about $12,000`]},
  {l:'(b) Correlation closest to…',t:'ch',o:['−0.9','−0.3','0.3'],a:0,sol:`<b>About −0.9:</b> the association is negative and the points lie close to a line.`}
 ]},
-{n:18, unit:'Unit 5', title:'Arm span and height (cm), 20 adults', fig:'armOut', parts:[
+{n:17, unit:'Unit 5', title:'Arm span and height (cm), 20 adults', fig:'armOut', parts:[
  {l:'(a) Equation of the LSRL and (b) slope interpretation',t:'write',sol:`(a) ŷ = 6.12 + 0.962x, where ŷ = predicted height (cm) and x = arm span (cm).<br>(b) For each additional centimeter of arm span, the <b>predicted</b> height increases by about 0.962 cm.`,check:[`(a) Used ŷ or “predicted” and defined both variables with units`,`(b) Slope says “predicted” and is in context`]},
  {l:'(c) Should the y-intercept be interpreted?',t:'ch',o:YN,a:1,sol:`<b>No.</b> The y-intercept is the predicted height for an arm span of 0 cm, which is impossible and far outside the data (extrapolation).`},
  {l:'(d) Residual for arm span 170 cm, height 168 cm',t:'num',f:[['Predicted height',169.66,0.02],['Residual',-1.66,0.02]],sol:`ŷ = 6.12 + 0.962(170) = 169.66 cm. Residual = 168 − 169.66 = <b>−1.66 cm</b>. This person is 1.66 cm shorter than the model predicts.`},
  {l:'(e) Find r',t:'num',f:[['r',0.945,0.002]],sol:`r = +√0.893 ≈ <b>0.945</b> (positive, like the slope). <b>r²:</b> about 89.3% of the variation in height is explained by the linear relationship with arm span.`}
 ]},
-{n:19, unit:'Unit 5', title:'Two residual plots', fig:'g19Res', parts:[
+{n:18, unit:'Unit 5', title:'Two residual plots', fig:'g19Res', parts:[
  {l:'For which plot is a linear model appropriate?',t:'ch',o:['Plot I','Plot II','Both','Neither'],a:0,sol:`<b>Plot I.</b> Its residuals are randomly scattered around 0 with no pattern. Plot II shows a clear curved (upside-down U) pattern, so a linear model is not appropriate there.`}
 ]},
-{n:20, unit:'Unit 5', title:'True or false?', parts:[
+{n:19, unit:'Unit 5', title:'True or false?', parts:[
  {l:'(a) If r = 0.92, a linear model is definitely appropriate.',t:'ch',o:TF,a:1,sol:`<b>False.</b> Curved data can still have a strong r. Check a residual plot.`},
  {l:'(b) Converting height from inches to cm changes the correlation.',t:'ch',o:TF,a:1,sol:`<b>False.</b> r has no units, so changing units doesn’t change it.`},
  {l:'(c) A strong correlation between ice cream sales and drownings proves ice cream causes drowning.',t:'ch',o:TF,a:1,sol:`<b>False.</b> Correlation does not imply causation. Hot weather affects both.`},
  {l:'(d) A negative residual means the model overestimated the actual value.',t:'ch',o:TF,a:0,sol:`<b>True.</b> y − ŷ &lt; 0 means ŷ &gt; y.`}
 ]},
-{n:21, unit:'Unit 5', title:'Child height model used for a 40-year-old', parts:[
+{n:20, unit:'Unit 5', title:'Child height model used for a 40-year-old', parts:[
  {l:'Predicted height for age 40',t:'num',f:[['Predicted height (in)',127.5]],sol:`ŷ = 31.5 + 2.4(40) = <b>127.5 inches</b> — over 10 feet! Age 40 is far outside the ages in the data (3 to 10), so this is <b>extrapolation</b>. Children’s growth doesn’t continue in a straight line into adulthood.`}
 ]}
 ];
@@ -1122,7 +1122,7 @@ function numOK(raw,exp,tol){
   if(Math.abs(exp)<=1 && Math.abs(n/100-exp)<=tol) return true;
   return false;
 }
-const AUTO=[]; GUIDE.forEach(g=>g.parts.forEach((pt,i)=>{ pt.id=`g${g.n}-${i}`; if(pt.t!=='write') AUTO.push(pt.id); }));
+const AUTO=[]; GUIDE.forEach(g=>g.parts.forEach((pt,i)=>{ pt.id=`p${g.n}-${i}`; if(pt.t!=='write') AUTO.push(pt.id); }));
 function gdScore(){ const c=AUTO.filter(id=>store.gd[id]&&store.gd[id].ok).length; document.getElementById('gdScore').textContent=`${c} / ${AUTO.length}`; }
 function partEl(pt){
   const el=document.createElement('div'); el.className='part';
@@ -1161,7 +1161,7 @@ function partEl(pt){
 function renderGuide(){
   const list=document.getElementById('gdList'); list.innerHTML=''; let lastUnit='';
   GUIDE.forEach(g=>{
-    if(g.unit!==lastUnit){ lastUnit=g.unit; const h=document.createElement('div'); h.className='gunit'; h.innerHTML=`<span class="pill">${g.unit}</span>${{'Unit 1':'Problems 1–8','Unit 2':'Problems 9–15','Unit 5':'Problems 17–21'}[g.unit]}`; list.appendChild(h); }
+    if(g.unit!==lastUnit){ lastUnit=g.unit; const h=document.createElement('div'); h.className='gunit'; h.innerHTML=`<span class="pill">${g.unit}</span>${{'Unit 1':'Problems 1–8','Unit 2':'Problems 9–15','Unit 5':'Problems 16–20'}[g.unit]}`; list.appendChild(h); }
     const card=document.createElement('div'); card.className='q';
     card.innerHTML=`<div class="qh"><span>Problem ${g.n}</span><span class="tag">${g.unit}</span></div><p class="stem" style="font-weight:600">${g.title}</p>${figHTML(g.fig)}`;
     g.parts.forEach(pt=>card.appendChild(partEl(pt)));
